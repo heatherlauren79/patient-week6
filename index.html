@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6: Reclaiming Movement & Activities - Endometriosis Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .progress-tracker {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .progress-tracker h3 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .week-milestones {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .milestone-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .milestone-icon {
+            font-size: 1.8em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .milestone-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .intro-section {
+            padding: 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .intro-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .intro-section p {
+            line-height: 1.8;
+            color: #495057;
+            margin-bottom: 15px;
+        }
+        
+        .journey-reminder {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .journey-reminder h3 {
+            color: #155724;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .journey-reminder p {
+            color: #155724;
+            line-height: 1.6;
+        }
+        
+        .week3-review {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: 2px solid #2196f3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .week3-review h3 {
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+        
+        .week3-review p {
+            color: #0d47a1;
+            line-height: 1.6;
+        }
+        
+        .week-overview {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .week-overview h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+        
+        .week-overview ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .week-overview li {
+            padding: 8px 0;
+            color: #6c757d;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .week-overview li:before {
+            content: "→ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .education-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .education-section h4 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .education-section p {
+            line-height: 1.7;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+        
+        .key-concept {
+            background: white;
+            padding: 15px;
+            border-left: 3px solid #ffd93d;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .days-container {
+            padding: 40px;
+        }
+        
+        .day-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .day-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .day-title {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .day-duration {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .day-theme {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .day-theme h4 {
+            color: #495057;
+            margin-bottom: 5px;
+        }
+        
+        .exercises-section {
+            margin-top: 25px;
+        }
+        
+        .exercises-section h4 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+        
+        .exercise-item {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-time {
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .exercise-title {
+            font-weight: 600;
+            color: #495057;
+            font-size: 1.1em;
+        }
+        
+        .exercise-content {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        
+        .exposure-ladder {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #ffc107;
+        }
+        
+        .exposure-ladder h5 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .movement-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #66bb6a;
+        }
+        
+        .movement-box h5 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .checkbox-wrapper label {
+            cursor: pointer;
+            color: #6c757d;
+            user-select: none;
+        }
+        
+        .week-complete-box {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .week-complete-box h5 {
+            color: #1b5e20;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .week-complete-box p {
+            color: #2e7d32;
+            font-style: italic;
+        }
+        
+        .completed-day {
+            opacity: 0.7;
+            background: #f0f9ff;
+        }
+        
+        .completed-day .day-title {
+            text-decoration: line-through;
+        }
+        
+        @media (max-width: 768px) {
+            .week-milestones {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .container {
+                border-radius: 0;
+            }
+            
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Week 6: Reclaiming Movement & Activities</h1>
+            <div class="subtitle">Progressive Return to Life Through Graded Exposure - Endometriosis Edition</div>
+            
+            <div class="progress-tracker">
+                <h3>Week 6 Movement Milestones</h3>
+                <div class="week-milestones">
+                    <div class="milestone-item">
+                        <span class="milestone-icon">🪜</span>
+                        <span class="milestone-label">Exposure Ladder</span>
+                    </div>
+                    <div class="milestone-item">
+                        <span class="milestone-icon">🎯</span>
+                        <span class="milestone-label">Fear Facing</span>
+                    </div>
+                    <div class="milestone-item">
+                        <span class="milestone-icon">🔄</span>
+                        <span class="milestone-label">Breaking Avoidance</span>
+                    </div>
+                    <div class="milestone-item">
+                        <span class="milestone-icon">🎉</span>
+                        <span class="milestone-label">Functional Gains</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="intro-section">
+            <h2>Why Week 6? Your Journey So Far</h2>
+            <p>You've spent five weeks building the foundation for this moment. Week 1 taught you how your brain creates pain. Week 2 introduced somatic tracking. Week 3 had you face your pelvic sensations directly. Week 4 revealed your protective patterns. Week 5 released trapped emotions. Now, with all these tools, you're ready to reclaim the activities fear has stolen from you.</p>
+            
+            <p>This isn't about pushing through pain recklessly. It's about systematically proving to your brain that movement is safe, using everything you've learned about neural plasticity, somatic awareness, and emotional regulation.</p>
+            
+            <div class="journey-reminder">
+                <h3>🚀 You're Ready for This</h3>
+                <p><strong>You have every tool you need:</strong></p>
+                <p>• You understand neuroplastic pain and how fear maintains it</p>
+                <p>• You can track sensations without catastrophizing</p>
+                <p>• You've expressed trapped emotions that were amplifying pain</p>
+                <p>• You know the difference between hurt and harm</p>
+                <p>• You've already done brave exposures in Week 3</p>
+            </div>
+            
+            <div class="week3-review">
+                <h3>📚 Quick Review: Somatic Tracking & Why It Matters</h3>
+                <p><strong>Somatic tracking</strong> is observing body sensations with curious, non-judgmental awareness rather than fear. You learned this in Week 2 and applied it to your pelvis in Week 3.</p>
+                
+                <p><strong>The three components:</strong><br>
+                1. Safety reappraisal - "This sensation can't actually hurt me"<br>
+                2. Mindful attention - Observing like a neutral scientist<br>
+                3. Positive affect - Approaching with lightness, even humor</p>
+                
+                <p><strong>Why we're using it with movement:</strong> When you combine somatic tracking WITH activity, you're teaching your brain that the sensations during movement are safe. This breaks the movement-pain association that's keeping you limited.</p>
+            </div>
+            
+            <div class="week-overview">
+                <h3>🎯 This Week's Mission</h3>
+                <ul>
+                    <li>Build an endometriosis-specific exposure ladder</li>
+                    <li>Practice daily graded exposures based on your menstrual cycle</li>
+                    <li>Use provocative testing on your biggest triggers</li>
+                    <li>Combine somatic tracking with pelvic movement</li>
+                    <li>Address specific endo challenges: periods, ovulation, intimacy</li>
+                    <li>Learn to navigate hormone-related flares</li>
+                    <li>Measure and celebrate functional improvements</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="days-container">
+            <!-- Day 36 -->
+            <div class="day-card" id="day36">
+                <div class="day-header">
+                    <span class="day-title">Day 36: Creating Your Endo Exposure Ladder</span>
+                    <span class="day-duration">25 min</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Systematic Planning for Endometriosis Recovery</h4>
+                    <p>Building on Week 3's exposures with endo-specific goals.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 Graded Exposure for Endometriosis</h4>
+                    <p>With endometriosis, your brain has learned to fear any pelvic activity as potentially damaging. This fear creates muscle guarding, restricted blood flow, and amplified pain signals. Graded exposure teaches your brain that these activities are safe, even during different parts of your cycle.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Why it works for endo:</strong> Every time you avoid an activity due to pelvic pain, your brain reinforces the idea that your pelvis is fragile. But your pelvis is strong! Even with endometriosis, gentle movement improves circulation, reduces adhesions, and decreases inflammation.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Review Week 3 Progress</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Celebrate what you've already done:</strong></p>
+                            <ul>
+                                <li>What pelvic exposures did you complete in Week 3?</li>
+                                <li>Which ones are easier now?</li>
+                                <li>What did you learn about your capacity?</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;">Write: "In Week 3, I proved I could ___. This week I'm ready for more."</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day36-review">
+                                <label for="day36-review">Reviewed Week 3 progress</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Build Your Endo Exposure Ladder</span>
+                            <span class="exercise-time">15 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <div class="exposure-ladder">
+                                <h5>List 10 Endo-Specific Activities (Easiest to Hardest)</h5>
+                                
+                                <p><strong>Rate fear level 1-10 for each:</strong></p>
+                                <ol>
+                                    <li>Standing while cooking: Fear __/10 Duration goal: ___</li>
+                                    <li>Gentle walk around block: Fear __/10 Duration goal: ___</li>
+                                    <li>Light household chores: Fear __/10 Duration goal: ___</li>
+                                    <li>Grocery shopping trip: Fear __/10 Duration goal: ___</li>
+                                    <li>Gentle yoga/stretching: Fear __/10 Duration goal: ___</li>
+                                    <li>Social event (standing/moving): Fear __/10 Duration goal: ___</li>
+                                    <li>Pelvic floor exercises: Fear __/10 Duration goal: ___</li>
+                                    <li>Non-penetrative intimacy: Fear __/10 Duration goal: ___</li>
+                                    <li>Full workday activities: Fear __/10 Duration goal: ___</li>
+                                    <li>Exercise during period: Fear __/10 Duration goal: ___</li>
+                                </ol>
+                                
+                                <p style="margin-top: 15px;"><strong>Remember:</strong> These are YOUR goals - adjust based on your current capacity</p>
+                            </div>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day36-ladder">
+                                <label for="day36-ladder">Created exposure ladder</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Set Cycle-Aware Goals</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Adjust expectations by cycle phase:</strong></p>
+                            <ul>
+                                <li><strong>Follicular (after period):</strong> Work on items 4-7</li>
+                                <li><strong>Ovulation:</strong> Gentle with items 1-3 (pain may spike)</li>
+                                <li><strong>Luteal:</strong> Maintain items 1-4</li>
+                                <li><strong>Menstruation:</strong> Focus on items 1-2 only</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>Success criteria:</strong> Progress is not linear with endo. Success is showing up, not being pain-free.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day36-goals">
+                                <label for="day36-goals">Set cycle-aware goals</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 37 -->
+            <div class="day-card" id="day37">
+                <div class="day-header">
+                    <span class="day-title">Day 37: Pelvic Movement Confidence</span>
+                    <span class="day-duration">25 min</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: From Pelvic Guarding to Gentle Movement</h4>
+                    <p>Breaking the pain-movement association specific to your pelvis.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 Movement and Endometriosis</h4>
+                    <p>Your pelvis has been guarding for years, creating a protective shell of tension. This tension restricts blood flow and lymphatic drainage - exactly what endometrial tissue needs to thrive. Gentle movement is medicine for your pelvis, improving circulation and reducing inflammatory markers.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Endo truth:</strong> Movement doesn't spread endometriosis or make it worse. In fact, studies show regular gentle movement reduces endo symptoms by improving immune function and reducing systemic inflammation. Your body needs to move to heal.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Find Your Pelvic Joy Movement</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>What pelvic movement used to feel good?</strong></p>
+                            <ul>
+                                <li>Dancing with hip movement?</li>
+                                <li>Walking with natural pelvic sway?</li>
+                                <li>Gentle stretching?</li>
+                                <li>Swimming (water supports pelvis)?</li>
+                                <li>Restorative yoga poses?</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;">Choose ONE to reclaim. Start with 2 minutes of the gentlest version.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day37-joy">
+                                <label for="day37-joy">Identified pelvic joy movement</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Pelvic Movement Meditation</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <div class="movement-box">
+                                <h5>Gentle Pelvic Awareness Practice</h5>
+                                
+                                <p><strong>Try gentle pelvic rocks or hip circles:</strong></p>
+                                <ol>
+                                    <li>Lie down or stand comfortably</li>
+                                    <li>Place hands on lower belly</li>
+                                    <li>Breathe into your hands</li>
+                                    <li>Add tiny pelvic rocks or circles</li>
+                                    <li>Notice without judging: "Hello pelvis"</li>
+                                    <li>If pain arises: "You're safe, we're just moving"</li>
+                                    <li>After 5 minutes: "Look, we moved and we're okay!"</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day37-tracking">
+                                <label for="day37-tracking">Did pelvic movement meditation</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Rewrite Endo Movement Rules</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Old rules that don't serve you:</strong></p>
+                            <ul>
+                                <li>"I can't move during my period"</li>
+                                <li>"Exercise will make endo worse"</li>
+                                <li>"I must protect my pelvis from all activity"</li>
+                                <li>"If it hurts, I'm damaging myself"</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>New truths:</strong></p>
+                            <ul>
+                                <li>Gentle movement during periods reduces cramping</li>
+                                <li>Movement improves endo symptoms over time</li>
+                                <li>My pelvis is strong and resilient</li>
+                                <li>Sensations during movement are just my nervous system being protective</li>
+                            </ul>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day37-rules">
+                                <label for="day37-rules">Rewrote movement rules</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 38 -->
+            <div class="day-card" id="day38">
+                <div class="day-header">
+                    <span class="day-title">Day 38: Intimacy & Connection</span>
+                    <span class="day-duration">20 min</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Reclaiming Physical and Emotional Intimacy</h4>
+                    <p>Addressing vaginismus and deep dyspareunia fears.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 Intimacy, Trauma, and Endometriosis</h4>
+                    <p>Your body has learned to protect itself through tension and guarding, especially given your history. Add endometriosis pain to past trauma, and your nervous system has every reason to say "no" to intimacy. But you deserve pleasure and connection. We'll go slowly.</p>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Non-Sexual Touch Ladder</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Grade these by comfort (start wherever feels safe):</strong></p>
+                            <ul>
+                                <li>Holding hands: Comfort __/10</li>
+                                <li>Hugging fully clothed: Comfort __/10</li>
+                                <li>Partner touching your back: Comfort __/10</li>
+                                <li>Cuddling on couch: Comfort __/10</li>
+                                <li>Massage (non-pelvic areas): Comfort __/10</li>
+                                <li>Being held skin-to-skin: Comfort __/10</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>This week:</strong> Practice the most comfortable daily. Your nervous system needs to learn touch = safety.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day38-touch">
+                                <label for="day38-touch">Created touch ladder</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Partner Communication Script</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Write what you need to share:</strong></p>
+                            
+                            <div style="background: #f0f8ff; padding: 15px; border-radius: 8px;">
+                                <p>"I'm working on reclaiming intimacy after years of pain and fear. Between my endometriosis and past trauma, my body has been protecting itself. I need:</p>
+                                <ul>
+                                    <li>Complete control over pace and stopping</li>
+                                    <li>To start with non-sexual touch only</li>
+                                    <li>No pressure or timeline for sexual intimacy</li>
+                                    <li>Your understanding that this is about safety, not rejection</li>
+                                    <li>To know penetration is completely off the table until after my hymenectomy and healing"</li>
+                                </ul>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Remember:</strong> Emotional intimacy and non-sexual touch are valuable on their own.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day38-intimacy">
+                                <label for="day38-intimacy">Created communication plan</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 39 -->
+            <div class="day-card" id="day39">
+                <div class="day-header">
+                    <span class="day-title">Day 39: Daily Life Functionality</span>
+                    <span class="day-duration">25 min</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Building Capacity for Essential Activities</h4>
+                    <p>Creating sustainable patterns for daily life with endo.</p>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Daily Task Pacing</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Break tasks into "energy units":</strong></p>
+                            
+                            <p>Rate each task 1-5 energy units:</p>
+                            <ul>
+                                <li>Shower/getting ready: ___ units</li>
+                                <li>Meal preparation: ___ units</li>
+                                <li>Light cleaning: ___ units</li>
+                                <li>Grocery shopping: ___ units</li>
+                                <li>Walking to car/store: ___ units</li>
+                                <li>Social interaction: ___ units</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>Daily budget:</strong> Start with 10 units/day. On period days, budget 5 units. Success is staying within budget, not doing more.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day39-pacing">
+                                <label for="day39-pacing">Created pacing plan</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Period Preparation Protocol</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Create your period survival kit:</strong></p>
+                            
+                            <p><strong>Physical comfort:</strong></p>
+                            <ul>
+                                <li>Heat packs ready</li>
+                                <li>TENS unit charged</li>
+                                <li>Comfortable clothes laid out</li>
+                                <li>Easy meals prepped</li>
+                            </ul>
+                            
+                            <p><strong>Movement plan:</strong></p>
+                            <ul>
+                                <li>Day 1-2: Gentle breathing, minimal activity</li>
+                                <li>Day 3-4: Short walks, light stretching</li>
+                                <li>Day 5+: Gradually return to ladder</li>
+                            </ul>
+                            
+                            <p><strong>Mindset:</strong> "My period is not a failure or setback. It's a time for extra gentleness."</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day39-period">
+                                <label for="day39-period">Created period protocol</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Cooking & Nutrition Adaptations</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Make cooking manageable:</strong></p>
+                            <ul>
+                                <li>Prep seated when possible</li>
+                                <li>Use anti-fatigue mat</li>
+                                <li>Batch cook on good days</li>
+                                <li>Keep emergency easy meals</li>
+                                <li>Ask for help without shame</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;">Your strict diet for pre-diabetes is admirable. Don't let pain derail your nutrition goals - adapt the HOW, not the WHAT.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day39-cooking">
+                                <label for="day39-cooking">Planned cooking adaptations</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 40 -->
+            <div class="day-card" id="day40">
+                <div class="day-header">
+                    <span class="day-title">Day 40: Facing Your Biggest Endo Fears</span>
+                    <span class="day-duration">30 min</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Provocative Testing Your Maximum Triggers</h4>
+                    <p>Proving your pelvis is stronger than fear says.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 Why Face the Big Fears?</h4>
+                    <p>Your biggest fears - exercising during ovulation, having sex, doing activities during your period - these maintain the most pain because they carry the most fear. By gently testing these, you prove to your brain that your pelvis isn't as fragile as it believes.</p>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Mental Rehearsal of Feared Activities</span>
+                            <span class="exercise-time">15 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Visualize your top 3 endo fears:</strong></p>
+                            
+                            <ol>
+                                <li>Close your eyes and imagine the activity</li>
+                                <li>Notice: Does imagining it create symptoms?</li>
+                                <li>Say: "My brain is creating this, not my endometriosis"</li>
+                                <li>Imagine doing it calmly and safely</li>
+                                <li>Notice: Symptoms reduce when fear reduces</li>
+                            </ol>
+                            
+                            <p style="margin-top: 15px;"><strong>Common endo fears to test:</strong></p>
+                            <ul>
+                                <li>Exercise during period</li>
+                                <li>Orgasm (increases pelvic blood flow)</li>
+                                <li>Long walks</li>
+                                <li>Wearing fitted clothes</li>
+                                <li>Pelvic exams</li>
+                            </ul>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day40-mental">
+                                <label for="day40-mental">Did mental rehearsal</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">One Brave Endo Exposure</span>
+                            <span class="exercise-time">15 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Choose ONE feared activity to attempt briefly:</strong></p>
+                            
+                            <p><strong>Suggestions based on your goals:</strong></p>
+                            <ul>
+                                <li>2 minutes of gentle movement during period</li>
+                                <li>Wearing form-fitting clothes for 10 minutes</li>
+                                <li>Light pelvic stretches</li>
+                                <li>Standing through one full song</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>Protocol:</strong></p>
+                            <ol>
+                                <li>Set timer for 1-2 minutes</li>
+                                <li>Do activity with somatic tracking</li>
+                                <li>Talk to sensations: "Hi, I see you, you're safe"</li>
+                                <li>When timer ends, celebrate!</li>
+                            </ol>
+                            
+                            <p>Remember: Success is attempting it, not being pain-free!</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day40-brave">
+                                <label for="day40-brave">Did brave exposure!</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 41 -->
+            <div class="day-card" id="day41">
+                <div class="day-header">
+                    <span class="day-title">Day 41: Navigating Endo Flares</span>
+                    <span class="day-duration">20 min</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Understanding Hormonal Flares vs Neural Flares</h4>
+                    <p>Different responses for different types of increased symptoms.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 Two Types of Symptom Increases</h4>
+                    <p><strong>Hormonal flares:</strong> Related to your cycle, ovulation, or period. These are predictable and temporary. Your endometrial tissue responds to hormones, creating inflammation. This is real, but fear makes it worse.</p>
+                    
+                    <p><strong>Neural flares:</strong> Related to stress, fear, or breaking patterns. Your nervous system protests change by amplifying signals. These often happen when you're making progress!</p>
+                    
+                    <div class="key-concept">
+                        <strong>Both are temporary:</strong> Neither type of flare means damage or failure. Hormonal flares pass with your cycle. Neural flares pass as your brain adapts. Your response determines duration.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Flare Type Assessment</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Learn to identify flare type:</strong></p>
+                            
+                            <p><strong>Hormonal flare signs:</strong></p>
+                            <ul>
+                                <li>Corresponds with cycle day</li>
+                                <li>Includes bloating/breast tenderness</li>
+                                <li>Heavy/crampy feeling</li>
+                                <li>Predictable timing</li>
+                            </ul>
+                            
+                            <p><strong>Neural flare signs:</strong></p>
+                            <ul>
+                                <li>Follows stress or emotional trigger</li>
+                                <li>Happens after "overdoing it"</li>
+                                <li>Includes muscle tension</li>
+                                <li>Improves with calming activities</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>Response for both:</strong> Acknowledge, don't panic, maintain gentle movement within capacity.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day41-assessment">
+                                <label for="day41-assessment">Learned flare types</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Endo Resilience Inventory</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Write your proof of strength:</strong></p>
+                            
+                            <ul>
+                                <li>I've survived ___ periods (that's ___ flares!)</li>
+                                <li>Activities I've done despite endo: ___</li>
+                                <li>Times I thought I was damaged but wasn't: ___</li>
+                                <li>Evidence I'm stronger than endo: ___</li>
+                                <li>What I've accomplished despite pain: ___</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;">You've had endo for 18+ years and you're still here, still fighting. That's incredible strength.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day41-resilience">
+                                <label for="day41-resilience">Created resilience inventory</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 42 -->
+            <div class="day-card" id="day42">
+                <div class="day-header">
+                    <span class="day-title">Day 42: Integration & Your Endo Future</span>
+                    <span class="day-duration">30 min</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Measuring Progress & Planning Your Future</h4>
+                    <p>Celebrating gains and creating sustainable patterns.</p>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Integration</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Endo Functional Improvements</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Compare to Week 1:</strong></p>
+                            
+                            <ul>
+                                <li>Standing tolerance: Was ___ min, Now ___ min</li>
+                                <li>Walking distance: Was ___, Now ___</li>
+                                <li>Activities between periods: Was ___, Now ___</li>
+                                <li>Fear of movement (0-10): Was ___, Now ___</li>
+                                <li>Pelvic guarding: Was ___%, Now ___%</li>
+                                <li>Non-period days per month: Was ___, Now ___</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;">Every improvement matters. With endo, progress isn't linear - it's courageous.</p>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day42-inventory">
+                                <label for="day42-inventory">Completed inventory</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Post-Hymenectomy Vision</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Visualize your future after healing:</strong></p>
+                            
+                            <p>With your hymenectomy addressing the structural issue, imagine:</p>
+                            <ul>
+                                <li>Pelvic exams without trauma</li>
+                                <li>Possibility of gentle intimacy</li>
+                                <li>Reduced muscle guarding</li>
+                                <li>Less fear-based pain</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>6-month vision:</strong></p>
+                            <ul>
+                                <li>Month 1-2: Healing and gentle movement</li>
+                                <li>Month 3-4: Rebuilding activities</li>
+                                <li>Month 5-6: Exploring new possibilities</li>
+                            </ul>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day42-vision">
+                                <label for="day42-vision">Created future vision</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Living Fully with Endo Commitment</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Write your commitment:</strong></p>
+                            
+                            <div style="background: #e8f5e9; padding: 20px; border-radius: 10px;">
+                                <p>"I commit to living fully with endometriosis. I will:</p>
+                                <ul>
+                                    <li>Honor my body's rhythms while challenging fear</li>
+                                    <li>Move gently even when my pelvis protests</li>
+                                    <li>Seek pleasure and connection despite past pain</li>
+                                    <li>Trust my strength over endo's limitations</li>
+                                    <li>Build the family I dream of, however that looks</li>
+                                    <li>Know that I am whole, valuable, and capable exactly as I am"</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day42-commitment">
+                                <label for="day42-commitment">Made commitment</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="week-complete-box">
+                    <h5>🎊 WEEK 6 COMPLETE - YOU'RE RECLAIMING YOUR LIFE!</h5>
+                    <p>You've faced your deepest fears and proven your pelvis is stronger than endometriosis led you to believe. You have tools for hormonal flares and neural flares. You're preparing for your hymenectomy with hope instead of fear. Whether planning intimacy, movement, or your fertility journey, you're choosing courage over avoidance. This is true healing - not the absence of endometriosis, but the presence of life despite it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Save progress to localStorage
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            // Load saved state
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+            
+            // Save state on change
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+                
+                // Check if day is complete
+                checkDayCompletion();
+            });
+        });
+        
+        function checkDayCompletion() {
+            document.querySelectorAll('.day-card').forEach(dayCard => {
+                const checkboxes = dayCard.querySelectorAll('input[type="checkbox"]');
+                const checkedBoxes = dayCard.querySelectorAll('input[type="checkbox"]:checked');
+                
+                if (checkboxes.length > 0 && checkboxes.length === checkedBoxes.length) {
+                    dayCard.classList.add('completed-day');
+                } else {
+                    dayCard.classList.remove('completed-day');
+                }
+            });
+        }
+        
+        // Check completion on load
+        checkDayCompletion();
+    </script>
+</body>
+</html>
